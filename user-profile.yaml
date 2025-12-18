@@ -1,0 +1,10 @@
+apiVersion: kubeflow.org/v1beta1
+kind: Profile
+metadata:
+  # This is the namespace name that will be created
+  name: kubeflow-user-example-com
+spec:
+  owner:
+    kind: User
+    # This must match the email header passed by Dex/Keycloak
+    name: user@example.com
