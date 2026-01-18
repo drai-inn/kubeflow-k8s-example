@@ -1,0 +1,37 @@
+issuer: https://kubeflow.test.drai.auckland.ac.nz/dex
+storage:
+  type: kubernetes
+  config:
+    inCluster: true
+web:
+  http: 0.0.0.0:5556
+logger:
+  level: "debug"
+  format: text
+oauth2:
+  skipApprovalScreen: true
+enablePasswordDB: false
+staticClients:
+- idEnv: OIDC_CLIENT_ID
+  redirectURIs: ["/oauth2/callback"]
+  name: 'Dex Login Application'
+  secretEnv: OIDC_CLIENT_SECRET
+connectors:
+- type: oidc
+  id: keycloak
+  name: Keycloak
+  config:
+    issuer: https://keycloak.test.drai.auckland.ac.nz/realms/drai
+    jwksUri: https://keycloak.test.drai.auckland.ac.nz/realms/drai/protocol/openid-connect/certs
+    clientID: kubeflow-oidc-authservice
+    clientSecret: $KEYCLOAK_CLIENT_SECRET
+    redirectURI: https://kubeflow.test.drai.auckland.ac.nz/dex/callback
+    insecureSkipVerify: true 
+    insecureSkipEmailVerified: true
+    getUserInfo: true
+    userNameKey: email
+    scopes:
+      - openid
+      - profile
+      - email
+      - offline_access

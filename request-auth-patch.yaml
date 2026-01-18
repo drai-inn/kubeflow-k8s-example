@@ -1,0 +1,8 @@
+apiVersion: security.istio.io/v1beta1
+kind: RequestAuthentication
+metadata:
+  name: dex-jwt
+  namespace: istio-system
+spec:
+  jwtRules:
+  - issuer: https://kubeflow.test.drai.auckland.ac.nz/dex

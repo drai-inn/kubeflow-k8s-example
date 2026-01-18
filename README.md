@@ -1,3 +1,7 @@
 # kubeflow deployment
 
+Based on: https://github.com/kubeflow/manifests/tree/v1.10-branch
 
+```
+while ! kustomize build . | kubectl apply --server-side --force-conflicts -f -; do echo "Retrying to apply resources"; sleep 20; done
+```

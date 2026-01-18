@@ -1,3 +1,4 @@
 secrets.env
 tmp.yaml
 dex-passwords.env
+dex-keycloak-secret.env

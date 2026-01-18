@@ -107,6 +107,28 @@ secretGenerator:
     envs:
       - dex-passwords.env
 
+  - name: dex-keycloak-secret
+    namespace: auth
+    envs:
+      - dex-keycloak-secret.env
+
+configMapGenerator:
+  - name: dex
+    namespace: auth
+    behavior: replace
+    files:
+      - config.yaml=dex-config.yaml
+
+  - name: oauth2-proxy
+    namespace: oauth2-proxy
+    behavior: replace
+    files:
+      - oauth2_proxy.cfg
+
+patches:
+  - path: dex-deployment-patch.yaml
+  - path: request-auth-patch.yaml
+
 # the minio image couldn't be found
 images:
   - name: gcr.io/ml-pipeline/minio
