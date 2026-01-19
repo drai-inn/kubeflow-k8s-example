@@ -15,3 +15,12 @@ spec:
   owner:
     kind: User
     name: jun.huh@auckland.ac.nz
+---
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-jhuh003-aucklanduni-ac-nz
+spec:
+  owner:
+    kind: User
+    name: jhuh003@aucklanduni.ac.nz
