@@ -100,6 +100,9 @@ resources:
 # Spark Operator
 - manifests/applications/spark/spark-operator/overlays/kubeflow
 
+# custom envoy filter to make sure kubeflow-userid header is passed through
+- envoy-filter.yaml
+
 secretGenerator:
   - name: dex-passwords
     namespace: auth
@@ -128,6 +131,7 @@ configMapGenerator:
 patches:
   - path: dex-deployment-patch.yaml
   - path: request-auth-patch.yaml
+  - path: disable-registration.yaml
 
 # the minio image couldn't be found
 images:
