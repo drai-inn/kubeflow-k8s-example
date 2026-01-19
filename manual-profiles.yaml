@@ -1,0 +1,17 @@
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-c-scott-auckland-ac-nz
+spec:
+  owner:
+    kind: User
+    name: c.scott@auckland.ac.nz
+---
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-jun-huh-auckland-ac-nz
+spec:
+  owner:
+    kind: User
+    name: jun.huh@auckland.ac.nz
