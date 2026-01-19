@@ -1,5 +1,7 @@
 # kubeflow deployment
 
+Note: if you want to run the `kustomize` command you need to do a recursive clone to get the manifests submodule.
+
 Based on: https://github.com/kubeflow/manifests/tree/v1.10-branch
 
 ```
