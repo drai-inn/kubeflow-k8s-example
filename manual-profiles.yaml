@@ -24,3 +24,21 @@ spec:
   owner:
     kind: User
     name: jhuh003@aucklanduni.ac.nz
+---
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-rui-chen-nesi-org-nz
+spec:
+  owner:
+    kind: User
+    name: rui.chen@nesi.org.nz
+---
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-robin-bensley-auckland-ac-nz
+spec:
+  owner:
+    kind: User
+    name: robin.bensley@auckland.ac.nz
