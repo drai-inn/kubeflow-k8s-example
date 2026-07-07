@@ -42,3 +42,12 @@ spec:
   owner:
     kind: User
     name: robin.bensley@auckland.ac.nz
+---
+apiVersion: kubeflow.org/v1
+kind: Profile
+metadata:
+  name: kubeflow-valerie-chopovda-auckland-ac-nz
+spec:
+  owner:
+    kind: User
+    name: valerie.chopovda@auckland.ac.nz
